@@ -1,0 +1,898 @@
+        :root {
+            --teal: #2ec4b6;
+            --teal2: #1ab5a8;
+            --blue: #38b6f0;
+            --blue2: #0ea5e9;
+            --navy: #1a2e4a;
+            --navy2: #243550;
+            --green: #4ade80;
+            --muted: #6b7a90;
+            --border: #dce8f5;
+            --bg: #eef4fb;
+            /* replace with asset( ) in Laravel: */
+            /*--kids-photo: url('{{ asset(' images/kids-photo.png') }}');*/
+            --kids-photo: url('../images/kids-photo.png');
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+        }
+
+        /* ═══════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════ */
+        .page-wrapper {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ═══════════════════════════════════════
+   LEFT PANEL
+═══════════════════════════════════════ */
+        .left-panel {
+            position: relative;
+            width: 55%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        /* light overlay only over photo area for logo readability */
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            z-index: 2;
+            background: linear-gradient(to bottom,
+                    rgba(8, 90, 115, 0.55) 0%,
+                    rgba(8, 90, 115, 0.25) 50%,
+                    transparent 100%);
+            pointer-events: none;
+        }
+
+        /* gradient background — replaces broken photo */
+        .left-bg {
+            position: absolute;
+            inset: 0;
+            /* solid gradient fills the bottom section (below photo) */
+            background: linear-gradient(170deg,
+                    #085a73 0%,
+                    #0d8a82 30%,
+                    #16c49a 60%,
+                    #2dd4a8 80%,
+                    #4ade80 100%);
+            z-index: 0;
+        }
+
+        /* subtle dot grid texture */
+        /* no dot grid — photo background */
+
+        /* children photo overlay */
+        .kids-illustration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            z-index: 1;
+            background-image: var(--kids-photo);
+            background-size: cover;
+            background-position: center top;
+            opacity: 1;
+        }
+
+        /* fade photo into gradient below */
+        .kids-illustration::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 55%;
+            background: linear-gradient(to bottom,
+                    transparent 0%,
+                    rgba(8, 90, 115, 0.6) 60%,
+                    rgba(10, 120, 110, 0.85) 100%);
+            z-index: 2;
+        }
+
+        /* floating bubbles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.40);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            z-index: 2;
+            animation: floatUp 5s ease-in-out infinite;
+        }
+
+        .b1 {
+            width: 52px;
+            height: 52px;
+            top: 23%;
+            left: 12%;
+            font-size: 22px;
+            animation-delay: 0s;
+        }
+
+        .b2 {
+            width: 44px;
+            height: 44px;
+            top: 22%;
+            left: 55%;
+            font-size: 18px;
+            animation-delay: 1.5s;
+        }
+
+        .b3 {
+            width: 50px;
+            height: 50px;
+            top: 45%;
+            left: 85%;
+            font-size: 20px;
+            animation-delay: 2.8s;
+        }
+
+        @keyframes floatUp {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-14px) scale(1.05);
+            }
+        }
+
+        /* ── Sanad logo (top-left) ── */
+        .left-logo {
+            position: absolute;
+            top: 1rem;
+            left: 1.2rem;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            animation: fadeIn .7s ease both;
+        }
+
+        /* SVG robot icon container */
+        .sanad-icon-wrap {
+            width: 300px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── hero content ── */
+        .left-content {
+            position: relative;
+            z-index: 4;
+            padding: 1.6rem 2rem 2rem;
+            animation: fadeUp .9s .1s ease both;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            text-shadow: 0 3px 20px rgba(0, 0, 0, 0.35);
+            margin-bottom: .7rem;
+        }
+
+        .hero-title .hl {
+            color: #7eecd8;
+        }
+
+        .hero-desc {
+            color: rgba(255, 255, 255, 0.87);
+            font-size: .95rem;
+            line-height: 1.75;
+            max-width: 350px;
+            margin-bottom: 1.8rem;
+        }
+
+        .feat-pills {
+            display: flex;
+            gap: .65rem;
+            flex-wrap: wrap;
+        }
+
+        .feat-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: .4rem 1.05rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 50px;
+            color: #fff;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .feat-pill i {
+            font-size: .95rem;
+        }
+
+        /* bottom wave */
+        .left-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            z-index: 4;
+            line-height: 0;
+        }
+
+        /* ═══════════════════════════════════════
+   RIGHT PANEL
+═══════════════════════════════════════ */
+        .right-panel {
+            width: 45%;
+            height: 100vh;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* subtle bg circles */
+        .right-panel::before {
+            content: '';
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(46, 196, 182, 0.1);
+            top: -80px;
+            right: -60px;
+            pointer-events: none;
+        }
+
+        .right-panel::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(56, 182, 240, 0.08);
+            bottom: -60px;
+            left: -50px;
+            pointer-events: none;
+        }
+
+        /* ── Al Forsan badge — inside card header ── */
+        .school-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            margin-bottom: .8rem;
+        }
+
+        .school-logo-wrap {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .school-text {
+            text-align: left;
+        }
+
+        .school-name-ar {
+            font-family: 'Nunito', sans-serif;
+            font-size: .72rem;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+
+        .school-name-en {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: .82rem;
+            color: var(--navy);
+            line-height: 1.3;
+        }
+
+        .school-slogan {
+            font-size: .62rem;
+            color: var(--muted);
+        }
+
+        /* ── Login card ── */
+        .login-card {
+            background: #fff;
+            border-radius: 28px;
+            box-shadow:
+                0 10px 50px rgba(46, 196, 182, 0.13),
+                0 2px 14px rgba(0, 0, 0, 0.06);
+            padding: 1.8rem 2rem 1.6rem;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            z-index: 2;
+            animation: cardIn .65s .15s ease both;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* lock icon ring */
+        .lock-ring {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto .9rem;
+            background: linear-gradient(135deg, rgba(46, 196, 182, .12), rgba(56, 182, 240, .12));
+            border: 2px solid rgba(46, 196, 182, .3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--teal);
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: .3rem;
+        }
+
+        .card-title .accent {
+            color: var(--teal);
+        }
+
+        .card-sub {
+            color: var(--muted);
+            font-size: .87rem;
+            text-align: center;
+            line-height: 1.65;
+            margin-bottom: 1.2rem;
+        }
+
+        /* inputs */
+        .field-wrap {
+            position: relative;
+            margin-bottom: .75rem;
+        }
+
+        .field-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #b0bec5;
+            font-size: 1.05rem;
+            pointer-events: none;
+            transition: color .22s;
+            z-index: 1;
+        }
+
+        .field-input {
+            width: 100%;
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: .72rem 1rem .72rem 2.8rem;
+            font-family: 'Nunito', sans-serif;
+            font-size: .93rem;
+            color: var(--navy);
+            background: #f6faff;
+            outline: none;
+            transition: border-color .22s, box-shadow .22s, background .22s;
+        }
+
+        .field-input::placeholder {
+            color: #b0bec5;
+        }
+
+        .field-input:focus {
+            border-color: var(--teal);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(46, 196, 182, .13);
+        }
+
+        .field-input:focus+.field-icon {
+            color: var(--teal);
+        }
+
+        /* eye button for password */
+        .eye-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #b0bec5;
+            font-size: 1rem;
+            padding: 0;
+            transition: color .2s;
+        }
+
+        .eye-toggle:hover {
+            color: var(--teal);
+        }
+
+        /* remember / forgot row */
+        .opt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: .8rem;
+        }
+
+        .check-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .86rem;
+            color: var(--muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .custom-cb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 5px;
+            cursor: pointer;
+            position: relative;
+            transition: all .2s;
+            flex-shrink: 0;
+        }
+
+        .custom-cb:checked {
+            background: var(--teal);
+            border-color: var(--teal);
+        }
+
+        .custom-cb:checked::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 1px;
+            width: 6px;
+            height: 10px;
+            border: 2px solid #fff;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg);
+        }
+
+        .forgot-link {
+            font-size: .86rem;
+            font-weight: 700;
+            color: var(--teal);
+            text-decoration: none;
+            transition: opacity .2s;
+        }
+
+        .forgot-link:hover {
+            opacity: .7;
+        }
+
+        /* login button */
+        .login-btn {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: .8rem 1.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(90deg, var(--teal) 0%, var(--blue2) 100%);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(46, 196, 182, .38);
+            transition: transform .18s, box-shadow .18s;
+        }
+
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--blue2), var(--teal));
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(46, 196, 182, .46);
+        }
+
+        .login-btn:hover::after {
+            opacity: 1;
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            margin: .9rem 0 .6rem;
+        }
+
+        .divider hr {
+            flex: 1;
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+
+        .heart {
+            color: #ffb3cb;
+            font-size: 1rem;
+        }
+
+        /* help row */
+        .help-row {
+            text-align: center;
+            font-size: .84rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .help-row a {
+            color: var(--teal);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .help-row a:hover {
+            text-decoration: underline;
+        }
+
+        /* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+
+        /* ── Tablet landscape (≤ 1100px) ── */
+        @media (max-width: 1100px) {
+            .left-panel {
+                width: 52%;
+            }
+
+            .right-panel {
+                width: 48%;
+                padding: 2rem 1.8rem;
+            }
+
+            .hero-title {
+                font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+            }
+
+            .login-card {
+                padding: 2.2rem 2rem 2rem;
+            }
+        }
+
+        /* ── Tablet portrait (≤ 900px) — stack vertically ── */
+        @media (max-width: 900px) {
+
+            html,
+            body {
+                height: auto !important;
+                min-height: 100vh;
+                overflow-y: auto;
+                /* مهم */
+                overflow-x: hidden;
+            }
+
+            .page-wrapper {
+                display: flex;
+                flex-direction: column;
+                min-height: 100vh;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            /* left panel becomes a banner at top */
+            .left-panel {
+                width: 100%;
+                height: 50vh;
+                min-height: 260px;
+                max-height: 380px;
+                flex-shrink: 0;
+            }
+
+            /* hide wave — no side seam to mask */
+            .left-wave {
+                display: none;
+            }
+
+            /* logo smaller */
+            .left-logo {
+                top: 1.2rem;
+                left: 1.2rem;
+            }
+
+            .sanad-icon-wrap {
+                width: 250px;
+                height: 60px;
+            }
+
+            /* hero content compact */
+            .left-content {
+                padding: 1.6rem 1.5rem 1.8rem;
+            }
+
+            .hero-title {
+                font-size: 1.6rem;
+                margin-bottom: .6rem;
+            }
+
+            .hero-desc {
+                font-size: .88rem;
+                margin-bottom: 1.2rem;
+                max-width: 100%;
+            }
+
+            /* hide some bubbles on tablet */
+            .b3,
+            .b5 {
+                display: none;
+            }
+
+            /* right panel full width */
+            .right-panel {
+                width: 100%;
+                height: 50vh;
+                min-height: 100vh;
+                padding: 1.5rem 1.2rem 1.5rem;
+                justify-content: center;
+            }
+
+            /* school badge — smaller inside card */
+            .school-badge {
+                gap: 8px;
+            }
+
+            .school-logo-wrap {
+                width: 38px;
+                height: 38px;
+            }
+
+            .school-name-ar {
+                font-size: .68rem;
+            }
+
+            .school-name-en {
+                font-size: .74rem;
+            }
+
+            .school-slogan {
+                font-size: .58rem;
+            }
+
+            /* card wider on tablet */
+            .login-card {
+                max-width: 480px;
+                padding: 2rem 1.8rem 1.8rem;
+                margin: 0 auto;
+            }
+        }
+
+        /* ── Mobile (≤ 600px) ── */
+        @media (max-width: 600px) {
+            .left-panel {
+                min-height: 260px;
+                max-height: 300px;
+            }
+
+            .left-logo {
+                top: 1rem;
+                left: 1rem;
+            }
+
+            .sanad-icon-wrap {
+                width: 200px;
+                height: 60px;
+            }
+
+            .left-content {
+                padding: 1.2rem 1.2rem 1.4rem;
+            }
+
+            .hero-title {
+                font-size: 1.35rem;
+            }
+
+            .hero-desc {
+                display: none;
+            }
+
+            /* hidden on small screens for space */
+
+            .feat-pills {
+                gap: .45rem;
+            }
+
+            .feat-pill {
+                font-size: .73rem;
+                padding: .3rem .8rem;
+                gap: 5px;
+            }
+
+            .feat-pill i {
+                font-size: .85rem;
+            }
+
+            /* hide more bubbles */
+            .b2,
+            .b3,
+            .b4,
+            .b5 {
+                display: none;
+            }
+
+            .right-panel {
+                padding: 1.5rem 1rem 2.5rem;
+            }
+
+            .school-badge {
+                gap: 7px;
+            }
+
+            .school-logo-wrap {
+                width: 34px;
+                height: 34px;
+            }
+
+            .login-card {
+                border-radius: 20px;
+                padding: 1.8rem 1.4rem 1.6rem;
+            }
+
+            .lock-ring {
+                width: 54px;
+                height: 54px;
+                font-size: 22px;
+            }
+
+            .card-title {
+                font-size: 1.35rem;
+            }
+
+            .card-sub {
+                font-size: .82rem;
+                margin-bottom: 1.3rem;
+            }
+
+            .field-input {
+                padding: .78rem .9rem .78rem 2.7rem;
+                font-size: .88rem;
+            }
+
+            .login-btn {
+                padding: .82rem 1.2rem;
+                font-size: .93rem;
+            }
+        }
+
+        /* ── Small mobile (≤ 380px) ── */
+        @media (max-width: 380px) {
+            .left-panel {
+                min-height: 220px;
+                max-height: 240px;
+            }
+
+            .hero-title {
+                font-size: 1.15rem;
+            }
+
+            .feat-pills {
+                display: none;
+            }
+
+            .login-card {
+                padding: 1.5rem 1.1rem 1.4rem;
+            }
+
+            .card-title {
+                font-size: 1.2rem;
+            }
+
+            .opt-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: .5rem;
+            }
+        }
+
+        /* ── Ensure no horizontal scroll on any screen ── */
+        * {
+            max-width: 100%;
+        }
+
+        .page-wrapper {
+            overflow-x: hidden;
+        }
